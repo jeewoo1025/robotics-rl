@@ -43,7 +43,18 @@
 
 <br>
 
-
-
 ## Actor-Critic
- 
+TBD
+
+
+## PPO (Proximal Policy Optimization)
+
+- On-Policy 알고리즘
+
+
+### GAE (Generalized Advantage Estimation)
+
+- 정책 기반 알고리즘에서 정책을 평가하는 기준이 되는 Advantage을 계산하는 알고리즘
+- 가치를 계산할 때 발생하는 분산과 편차의 균형을 잡아줘서 학습을 안정적으로 진행할 수 있게 해 줌
+
+
