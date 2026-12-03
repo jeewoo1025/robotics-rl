@@ -76,7 +76,7 @@
 
 ### PPO (Proximal Policy Optimization)
 
-- On-Policy 알고리즘
+- On-Policy 알고리즘; 하지만 강력한 점은 기존의 on-policy는 rollout 통해서 policy 업데이트하면 데이터들 다 버렸는데 이게 아깝다!! 이거를 ratio (현재 policy/예전 policy) + clipping 통해서 근처에 목적함수 업데이트하도록 하겠다
 
 TBD
 
