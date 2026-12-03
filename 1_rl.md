@@ -37,24 +37,54 @@
 ### 가치 함수
 
 - 상태 가치 함수 (State Value Function): 상태 s로부터 미래에 일어날 보상을 기준으로 상태 S의 가치 평가
-      * V_π (s): 최적 정책 π를 따를 때의 상태 가치 함수
+
+      V_π (s): 최적 정책 π를 따를 때의 상태 가치 함수
 - 행동 가치 함수 (State-Action Value Function): 상태 s에서 행동 a가 얼마나 좋은지 행동의 가치 평가
-      * Q_π (s,a): 최적 정책 π를 따를 때의 행동 가치 함수
+
+      Q_π (s,a): 최적 정책 π를 따를 때의 행동 가치 함수
 
 <br>
 
-## Actor-Critic
-TBD
+## 몬테카를로 학습 (MC: Monte Carlo Learning)
 
+- 각 상태마다 에피소드가 끝날 때까지 얻었던 리턴들과 방문 횟수를 기록해두었다가 평균을 구함
+- 특징: 분산이 크다 (에피소드가 종료할 때까지 많은 확률적 과정을 거침; 많은 상태 전이와 행동 선택), 실제 리턴의 평균을 가치함수로 사용함
 
-## PPO (Proximal Policy Optimization)
+## 시간차 학습 (TD: Temporal Difference Learning)
+
+- 에피소드가 끝날 때까지 기다리지 않고, 한 step 진행 후 업데이트
+- Bootstrapping (updates a guess towards a guess): 추측치 V(s_(t+1))로 추측치 V(s_t)를 업데이트
+- V(s_t) <- V(s_t) + alpha * [(R_(t+1) + gamma * V(s_(t+1)) - V(s_t)]
+- 특징: 분산이 작다 (한 번의 상태전이와 행동 선택), 추정치를 사용하므로 실제 가치와 차이가 있지만 practically 잘 동작함
+
+<br>
+
+## Deep RL
+
+- Motivation
+      * 기존 가치 기반 (value-based) 알고리즘을 이용하여 행동 공간 (action space)이 Discrete MDP 문제에서 최적 정책 학습.
+      * 하지만, 그럼 행동의 수가 무수히 많은 or Continuous 행동 공간을 갖는 MDP 문제는 가치 기반 알고리즘 X. 그러므로 어떤 정책을 해야 할지 정책 π(a|s)를 직접 알려주는 정책 기반 (policy-based) 알고리즘 사용
+
+- **Policy-based 알고리즘**
+      * 정책 π(a|s)을 평가하는 기준을 세워서 그 값을 증가시키는 방향으로 신경망 Θ을 업데이트
+      * 평가 기준: 보상의 합이 큰 정책이 좋은 정책
+      * 예) Policy Gradient Theorem, REINFORCE, Q Actor Critic, Advantage Actor Critic (A2C), TD Actor Critic, TRPO, PPO, SAC
+
+### Actor-Critic
+
+<br>
+
+### PPO (Proximal Policy Optimization)
 
 - On-Policy 알고리즘
 
+TBD
+
+<br>
 
 ### GAE (Generalized Advantage Estimation)
 
 - 정책 기반 알고리즘에서 정책을 평가하는 기준이 되는 Advantage을 계산하는 알고리즘
 - 가치를 계산할 때 발생하는 분산과 편차의 균형을 잡아줘서 학습을 안정적으로 진행할 수 있게 해 줌
 
-
+<br>
