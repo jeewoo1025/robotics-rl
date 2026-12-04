@@ -13,6 +13,7 @@
 | 6 | **ReActor** | ReActor: Reinforcement Learning for Physics-Aware Motion Retargeting | Disney Research | 2026 | arXiv preprint | [arXiv](https://arxiv.org/abs/2605.06593) |
 | 7 | **Swing-Twist** | Swing-Twist Decomposition in Clifford Algebra | Warsaw University of Technology | 2015 | arXiv preprint | [arXiv](https://arxiv.org/abs/1506.05481) |
 | 8 | **SOMA** | SOMA: Unifying Parametric Human Body Models | NVIDIA | 2026 | arXiv preprint | [arXiv](https://arxiv.org/abs/2603.16858) |
+| 9 | **SMP** | SMP: Reusable Score-Matching Motion Priors for Physics-Based Character Control | [arXiv](https://alphaxiv.org/abs/2512.03028) |
 
 ## RL
 
